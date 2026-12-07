@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "finding_id": "finding-nav-demo",
+  "detector": {
+    "id": "NAV-001",
+    "version": "0.1.0"
+  },
+  "evidence_level": "E1",
+  "state": "new",
+  "title": "Possible repeated wrong-region reads",
+  "description": "Synthetic navigation sequence possibly avoidable by symbol lookup; alternative untested.",
+  "severity": "low",
+  "confidence": 0.65,
+  "confidence_basis": "three progressive reads with a target symbol hint; no real OMP data",
+  "observed_at": "2026-12-07T01:00:00Z",
+  "scope": {
+    "project_token": "synthetic-project",
+    "model_id": "synthetic",
+    "omp_version": "synthetic",
+    "tool_name": "read"
+  },
+  "evidence_refs": [
+    "ev-nav1",
+    "ev-nav2",
+    "ev-nav3"
+  ],
+  "exclusions_considered": [
+    "no file change recorded",
+    "synthetic source; intent not independently proven"
+  ],
+  "missing_information": [
+    "search tool availability",
+    "true tool target intent"
+  ],
+  "counterexamples": [
+    "legitimate full-file review"
+  ],
+  "impact": {
+    "measure": "tool_calls",
+    "lower_estimate": 0,
+    "upper_estimate": 2,
+    "measured": false,
+    "notes": "Potential only; no experimentally verified savings"
+  },
+  "coverage": {
+    "events_considered": 3,
+    "known_missing": 0,
+    "qualifier": "synthetic only"
+  },
+  "privacy": {
+    "redacted": true,
+    "source_access": "metadata"
+  }
+}

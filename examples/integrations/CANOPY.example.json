@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "adapter_id": "canopy-readonly",
+  "adapter_version": "0.1.0",
+  "service": "CANOPY",
+  "direction": "outbound-findings",
+  "capabilities": [
+    "summary.read",
+    "health.read",
+    "milestones.read"
+  ],
+  "requires_opt_in": true,
+  "protocol": "local-json-over-http",
+  "auth_mode": "bearer-token-scoped",
+  "privacy_scope": "metadata",
+  "max_payload_bytes": 65536,
+  "dependencies": [],
+  "compatibility": {
+    "min_schema_version": "1.0.0",
+    "max_schema_version": "1.0.0"
+  }
+}

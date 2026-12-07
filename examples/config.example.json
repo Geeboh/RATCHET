@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "service": {
+    "mode": "user",
+    "max_workers": 4,
+    "data_dir": "~/.local/share/ratchet",
+    "log_dir": "~/.local/state/ratchet/log"
+  },
+  "ui": {
+    "bind": "127.0.0.1",
+    "port": 8847,
+    "authentication": "required"
+  },
+  "history": {
+    "auto_discover_omp_profiles": true,
+    "default_privacy": "metadata",
+    "raw_copy_storage": false,
+    "scan_schedule": "manual"
+  },
+  "analysis": {
+    "deterministic_only": true,
+    "llm_enabled": false,
+    "llm_run_budget_tokens": 0
+  },
+  "interventions": {
+    "enabled": false,
+    "default_stage": "advisory",
+    "kill_switch": true
+  },
+  "diagnostics": {
+    "structured_jsonl": true,
+    "bundle_redaction": "strict"
+  },
+  "integrations": {
+    "auto_enable": false
+  }
+}

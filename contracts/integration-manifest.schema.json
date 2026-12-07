@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Geeboh/RATCHET/blob/main/contracts/integration-manifest.schema.json",
+  "title": "RATCHET integration discovery manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "adapter_id",
+    "adapter_version",
+    "service",
+    "direction",
+    "capabilities",
+    "requires_opt_in"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "adapter_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "adapter_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "service": {
+      "type": "string",
+      "minLength": 1
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "inbound-hints",
+        "outbound-findings",
+        "advisory-bidirectional",
+        "approved-control"
+      ]
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requires_opt_in": {
+      "type": "boolean",
+      "const": true
+    },
+    "protocol": {
+      "type": "string"
+    },
+    "auth_mode": {
+      "type": "string"
+    },
+    "privacy_scope": {
+      "type": "string",
+      "enum": [
+        "metadata",
+        "redacted-evidence",
+        "local-full-access"
+      ]
+    },
+    "max_payload_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "health_endpoint": {
+      "type": "string"
+    },
+    "compatibility": {
+      "type": "object",
+      "properties": {
+        "min_schema_version": {
+          "type": "string"
+        },
+        "max_schema_version": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

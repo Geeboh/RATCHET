@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Geeboh/RATCHET/blob/main/contracts/experiment.schema.json",
+  "title": "RATCHET experiment plan",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "experiment_id",
+    "hypothesis",
+    "status",
+    "population",
+    "arms",
+    "primary_metric",
+    "quality_gates",
+    "stop_conditions",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "experiment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hypothesis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "preregistered",
+        "running",
+        "paused",
+        "stopped",
+        "completed",
+        "rejected"
+      ]
+    },
+    "population": {
+      "type": "object",
+      "required": [
+        "eligibility"
+      ],
+      "properties": {
+        "eligibility": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "omp_versions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "models": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "arms": {
+      "type": "object",
+      "required": [
+        "control",
+        "treatment"
+      ],
+      "properties": {
+        "control": {
+          "type": "string",
+          "minLength": 1
+        },
+        "treatment": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "assignment": {
+      "type": "string",
+      "enum": [
+        "randomized-task",
+        "matched-prospective",
+        "shadow-only",
+        "fixture-simulation"
+      ]
+    },
+    "primary_metric": {
+      "type": "string",
+      "minLength": 1
+    },
+    "secondary_metrics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "quality_gates": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "stop_conditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sample_plan": {
+      "type": "object",
+      "properties": {
+        "unit": {
+          "type": "string",
+          "enum": [
+            "task",
+            "session",
+            "project"
+          ]
+        },
+        "minimum_n": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rationale": {
+          "type": "string"
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "max_model_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_duration_minutes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "observed_results": {
+      "type": "object",
+      "description": "Add only after experiment; separate from hypothetical estimates"
+    },
+    "independent_review": {
+      "type": "object",
+      "properties": {
+        "reviewer_token": {
+          "type": "string"
+        },
+        "decision": {
+          "type": "string"
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

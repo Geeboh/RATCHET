@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "project": "RATCHET",
+  "status": "bootstrap-only",
+  "generated_as_of": "2026-12-07",
+  "root_documents": [
+    "README.md",
+    "AGENTS.md",
+    "PROJECT_STATE.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md"
+  ],
+  "docs_range": "docs/00-START-HERE.md through docs/19-RESOURCE-BUDGETS.md",
+  "required_prompts": [
+    "prompts/OMP-KICKOFF.md",
+    "prompts/CODEX-KICKOFF.md",
+    "prompts/DETECTOR-IMPLEMENTATION.md",
+    "prompts/ROOT-CAUSE-ANALYST.md",
+    "prompts/EXPERIMENT-DESIGN.md"
+  ],
+  "contracts": [
+    "contracts/event.schema.json",
+    "contracts/finding.schema.json",
+    "contracts/rule.schema.json",
+    "contracts/experiment.schema.json",
+    "contracts/integration-manifest.schema.json",
+    "contracts/config.schema.json"
+  ],
+  "example_note": "All examples are synthetic and non-operational; normalized-events.example.jsonl is NOT raw OMP history.",
+  "operator_note": "No executable product or working installer included in initial bootstrap"
+}

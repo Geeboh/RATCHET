@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Geeboh/RATCHET/blob/main/contracts/event.schema.json",
+  "title": "RATCHET normalized event",
+  "description": "Proposal; not a direct OMP raw session JSONL schema.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "event_id",
+    "kind",
+    "observed_at",
+    "source",
+    "session",
+    "privacy"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "session.open",
+        "session.branch",
+        "session.end",
+        "agent.turn",
+        "tool.start",
+        "tool.end",
+        "model.usage",
+        "source.version",
+        "source.gap",
+        "context.compact",
+        "user.intervention",
+        "detector.finding",
+        "analyst.hypothesis",
+        "experiment.measurement",
+        "rule.proposed",
+        "rule.promoted",
+        "rule.reverted",
+        "diagnostic.error"
+      ]
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "timestamp_source": {
+      "type": "string",
+      "enum": [
+        "source_wall",
+        "ingest_wall",
+        "monotonic_correlated",
+        "unknown"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision",
+        "offset"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hash": {
+          "type": "string"
+        },
+        "uri_token": {
+          "type": "string"
+        }
+      }
+    },
+    "session": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entry_id": {
+          "type": "string"
+        },
+        "parent_entry_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "branch_id": {
+          "type": "string"
+        },
+        "subagent_id": {
+          "type": "string"
+        }
+      }
+    },
+    "tool": {
+      "type": "object",
+      "properties": {
+        "call_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "ok",
+            "error",
+            "unknown",
+            "pending"
+          ]
+        },
+        "args_summary": {
+          "type": "object"
+        },
+        "result_size_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "error_class": {
+          "type": "string"
+        }
+      }
+    },
+    "usage": {
+      "type": "object",
+      "properties": {
+        "input_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "output_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cache_read_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cache_write_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "provider_cost_usd": {
+          "type": "number"
+        },
+        "accounting_source": {
+          "type": "string"
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "omp_version": {
+          "type": "string"
+        },
+        "model_id": {
+          "type": "string"
+        },
+        "toolset_version": {
+          "type": "string"
+        },
+        "project_id": {
+          "type": "string"
+        },
+        "project_class": {
+          "type": "string"
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "required": [
+        "classification",
+        "redaction"
+      ],
+      "properties": {
+        "classification": {
+          "type": "string",
+          "enum": [
+            "public",
+            "internal",
+            "sensitive",
+            "restricted"
+          ]
+        },
+        "redaction": {
+          "type": "string",
+          "enum": [
+            "none",
+            "metadata-only",
+            "references-only",
+            "redacted-summary"
+          ]
+        }
+      }
+    },
+    "details": {
+      "type": "object",
+      "description": "Bounded, derived and redacted context only; never raw secret/tool transcript"
+    },
+    "completeness": {
+      "type": "object",
+      "properties": {
+        "known_missing": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "coverage_ratio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

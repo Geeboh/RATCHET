@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Geeboh/RATCHET/blob/main/contracts/config.schema.json",
+  "title": "RATCHET config draft (JSON representation; YAML equivalent possible)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "service",
+    "ui",
+    "history",
+    "analysis",
+    "interventions"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "service": {
+      "type": "object",
+      "required": [
+        "mode",
+        "max_workers"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "user",
+            "system"
+          ]
+        },
+        "max_workers": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "data_dir": {
+          "type": "string"
+        },
+        "log_dir": {
+          "type": "string"
+        }
+      }
+    },
+    "ui": {
+      "type": "object",
+      "required": [
+        "bind",
+        "port",
+        "authentication"
+      ],
+      "properties": {
+        "bind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "authentication": {
+          "type": "string",
+          "const": "required"
+        }
+      }
+    },
+    "history": {
+      "type": "object",
+      "properties": {
+        "auto_discover_omp_profiles": {
+          "type": "boolean"
+        },
+        "default_privacy": {
+          "type": "string",
+          "enum": [
+            "off",
+            "metadata",
+            "redacted-evidence",
+            "local-full-access"
+          ]
+        },
+        "raw_copy_storage": {
+          "type": "boolean"
+        },
+        "scan_schedule": {
+          "type": "string"
+        }
+      }
+    },
+    "analysis": {
+      "type": "object",
+      "properties": {
+        "deterministic_only": {
+          "type": "boolean"
+        },
+        "llm_enabled": {
+          "type": "boolean"
+        },
+        "llm_run_budget_tokens": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "interventions": {
+      "type": "object",
+      "required": [
+        "enabled",
+        "kill_switch"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "default_stage": {
+          "type": "string",
+          "enum": [
+            "off",
+            "advisory",
+            "shadow"
+          ]
+        },
+        "kill_switch": {
+          "type": "boolean"
+        }
+      }
+    },
+    "diagnostics": {
+      "type": "object",
+      "properties": {
+        "structured_jsonl": {
+          "type": "boolean"
+        },
+        "bundle_redaction": {
+          "type": "string",
+          "enum": [
+            "strict",
+            "reviewed"
+          ]
+        }
+      }
+    },
+    "integrations": {
+      "type": "object",
+      "properties": {
+        "auto_enable": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "experiment_id": "EXP-NAV-001",
+  "hypothesis": "Symbol-first navigation reduces avoidable reads without reducing independently verified task success.",
+  "status": "proposed",
+  "created_at": "2026-12-07T01:00:00Z",
+  "population": {
+    "eligibility": [
+      "known symbol",
+      "healthy LSP",
+      "source revision known"
+    ],
+    "exclusions": [
+      "ambiguous symbol",
+      "LSP down"
+    ]
+  },
+  "arms": {
+    "control": "current OMP navigation policy",
+    "treatment": "symbol-first strategy with search fallback"
+  },
+  "assignment": "randomized-task",
+  "primary_metric": "quality-preserving net tokens per successful task",
+  "secondary_metrics": [
+    "tool calls per completed task",
+    "p95 task wall time",
+    "human corrections"
+  ],
+  "quality_gates": [
+    "independently verified task correctness non-inferiority",
+    "no new security defect"
+  ],
+  "stop_conditions": [
+    "correctness regression",
+    "security incident",
+    "budget exceeded"
+  ],
+  "sample_plan": {
+    "unit": "task",
+    "minimum_n": 0,
+    "rationale": "Determine statistically justified floor at preregistration; do not pretend 0 is sufficient."
+  },
+  "budget": {
+    "max_model_tokens": 0,
+    "max_duration_minutes": 0
+  }
+}

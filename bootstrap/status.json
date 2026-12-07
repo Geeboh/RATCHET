@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "project": "RATCHET",
+  "tagline": "Stop repeating the mistake. Keep the improvement.",
+  "as_of": "2026-12-07",
+  "phase": "bootstrap-specification",
+  "implementation_status": "not_started",
+  "repository": "https://github.com/Geeboh/RATCHET",
+  "milestones": [
+    {
+      "id": "M0",
+      "name": "Compatibility and reuse audit",
+      "status": "pending"
+    },
+    {
+      "id": "M1",
+      "name": "Read-only historical ingestion and baseline",
+      "status": "pending"
+    },
+    {
+      "id": "M2",
+      "name": "Detector and pattern intelligence",
+      "status": "pending"
+    },
+    {
+      "id": "M3",
+      "name": "Native LAN dashboard",
+      "status": "pending"
+    },
+    {
+      "id": "M4",
+      "name": "Live passive observer",
+      "status": "pending"
+    },
+    {
+      "id": "M5",
+      "name": "Experiment laboratory",
+      "status": "pending"
+    },
+    {
+      "id": "M6",
+      "name": "Controlled adaptive behaviour",
+      "status": "pending"
+    },
+    {
+      "id": "M7",
+      "name": "Optional ecosystem integration",
+      "status": "pending"
+    },
+    {
+      "id": "M8",
+      "name": "Continuous improvement governance",
+      "status": "pending"
+    }
+  ],
+  "next_action": "Execute prompts/OMP-KICKOFF.md for M0 and thin M1 slice; record real test evidence before advancing",
+  "evidence": [],
+  "blocked_by": [
+    "installed OMP version and environment not yet examined"
+  ],
+  "last_verified_commit": null
+}

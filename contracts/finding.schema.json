@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Geeboh/RATCHET/blob/main/contracts/finding.schema.json",
+  "title": "RATCHET finding",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "finding_id",
+    "detector",
+    "evidence_level",
+    "state",
+    "title",
+    "severity",
+    "confidence",
+    "evidence_refs",
+    "privacy",
+    "observed_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "finding_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "detector": {
+      "type": "object",
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidence_level": {
+      "type": "string",
+      "enum": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ]
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "new",
+        "triaged",
+        "corroborated",
+        "candidate",
+        "experiment",
+        "approved",
+        "rejected",
+        "monitored",
+        "resolved",
+        "reopened",
+        "false-positive"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "confidence_basis": {
+      "type": "string"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "project_token": {
+          "type": "string"
+        },
+        "model_id": {
+          "type": "string"
+        },
+        "omp_version": {
+          "type": "string"
+        },
+        "tool_name": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "exclusions_considered": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "missing_information": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "counterexamples": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "impact": {
+      "type": "object",
+      "properties": {
+        "measure": {
+          "type": "string",
+          "enum": [
+            "tool_calls",
+            "result_bytes",
+            "tokens",
+            "duration_ms",
+            "unknown"
+          ]
+        },
+        "lower_estimate": {
+          "type": "number",
+          "minimum": 0
+        },
+        "upper_estimate": {
+          "type": "number",
+          "minimum": 0
+        },
+        "measured": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "events_considered": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "known_missing": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "qualifier": {
+          "type": "string"
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "required": [
+        "redacted"
+      ],
+      "properties": {
+        "redacted": {
+          "type": "boolean",
+          "const": true
+        },
+        "source_access": {
+          "type": "string",
+          "enum": [
+            "metadata",
+            "redacted-evidence",
+            "local-full-access"
+          ]
+        }
+      }
+    },
+    "reviewer_feedback": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "explanation": {
+          "type": "string"
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

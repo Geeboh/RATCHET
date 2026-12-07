@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "rule_id": "NAV-001",
+  "version": "0.1.0",
+  "title": "Symbol-first navigation when symbol and LSP available",
+  "stage": "advisory",
+  "created_at": "2026-12-07T01:00:00Z",
+  "action": {
+    "kind": "prefer",
+    "description": "For a known symbol and healthy LSP, propose symbol lookup before broad file read.",
+    "parameters": {
+      "lookup": "symbol-first"
+    }
+  },
+  "fallback": {
+    "description": "If symbol identity ambiguous or LSP unhealthy, use targeted text search then bounded reads."
+  },
+  "eligible_context": {
+    "omp_versions": [],
+    "models": [],
+    "project_tokens": [],
+    "tools_available": [
+      "lsp"
+    ],
+    "conditions": [
+      "target symbol known",
+      "LSP healthy",
+      "source revision known"
+    ]
+  },
+  "forbidden_effects": [
+    "blindly block read",
+    "rewrite OMP core",
+    "alter original transcripts",
+    "auto-deploy without experiment"
+  ],
+  "evidence_finding_ids": [
+    "finding-nav-demo"
+  ],
+  "experiment_ids": [
+    "EXP-NAV-001"
+  ],
+  "quality_gates": [
+    "no known correctness regression",
+    "non-inferior task completion"
+  ],
+  "owner_approval_required": true,
+  "approval": null,
+  "rollout": {
+    "percent": 0,
+    "max_decisions": 0
+  },
+  "rollback": {
+    "kill_switch": true,
+    "triggers": [
+      "correctness regression",
+      "adapter mismatch"
+    ],
+    "verified": false
+  },
+  "model_analysis_generated": false
+}
