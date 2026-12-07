@@ -1,6 +1,6 @@
 # Instructions to every coding agent working on RATCHET
 
-You are implementing **RATCHET — Continuous Agent Behaviour Improvement Engine**. RATCHET optimises **agent process and tool-use behaviour**, not the product code the agent is writing. Read \`README.md\`, \`PROJECT_STATE.md\`, \`docs/00-START-HERE.md\`, \`docs/13-ROADMAP-AND-GATES.md\` and this file first. Never infer milestone completion from the presence of documentation.
+You are implementing **RATCHET — Continuous Agent Behaviour Improvement Engine**. RATCHET optimises **agent process and tool-use behaviour**, not the product code the agent is writing. Read `README.md`, `PROJECT_STATE.md`, `docs/00-START-HERE.md`, `docs/13-ROADMAP-AND-GATES.md` and this file first. Never infer milestone completion from the presence of documentation.
 
 ## Non-negotiable engineering rules
 1. **Scoped, minimal changes.** Preserve existing behaviour, never overwrite unrelated work, and inspect the repository before editing it.

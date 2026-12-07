@@ -11,13 +11,14 @@
     "CONTRIBUTING.md",
     "SECURITY.md"
   ],
-  "docs_range": "docs/00-START-HERE.md through docs/19-RESOURCE-BUDGETS.md",
+  "docs_range": "docs/00-START-HERE.md through docs/21-API-AND-AUTHORIZATION.md (plus docs/adr)",
   "required_prompts": [
     "prompts/OMP-KICKOFF.md",
     "prompts/CODEX-KICKOFF.md",
     "prompts/DETECTOR-IMPLEMENTATION.md",
     "prompts/ROOT-CAUSE-ANALYST.md",
-    "prompts/EXPERIMENT-DESIGN.md"
+    "prompts/EXPERIMENT-DESIGN.md",
+    "prompts/CONTINUAL-IMPROVEMENT-REVIEW.md"
   ],
   "contracts": [
     "contracts/event.schema.json",
