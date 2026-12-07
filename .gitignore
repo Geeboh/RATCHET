@@ -1,0 +1,25 @@
+# Local generated state — never commit private OMP history or secrets
+node_modules/
+dist/
+build/
+coverage/
+.cache/
+.tmp/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.log
+*.jsonl.log
+diagnostics-private/
+sessions-private/
+history-private/
+*.zip
+.DS_Store
+__pycache__/
+.pytest_cache/
+.venv/
